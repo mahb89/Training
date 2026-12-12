@@ -5,492 +5,227 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Professional Training in Electrical Engineering | BS 7671 & MS 63</title>
   <style>
-    :root {
-      --navy-dark: #071324;
-      --navy-mid: #0d213d;
-      --navy-light: #15325b;
-      --electric-blue: #1da1f2;
-      --electric-hover: #0d8ddb;
-      --bg-light: #f4f7fa;
-      --card-bg: #ffffff;
-      --text-main: #1a2433;
-      --text-muted: #526075;
-      --border-light: #dce4ee;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: var(--text-main);
-      background-color: var(--bg-light);
-      line-height: 1.6;
-    }
-
-    /* Navigation */
-    header {
-      background-color: var(--navy-dark);
-      color: #fff;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      border-bottom: 1px solid rgba(29, 161, 242, 0.25);
-    }
-
-    .nav-container {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0.9rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .brand {
-      font-weight: 700;
-      font-size: 1.1rem;
-      letter-spacing: 0.5px;
-      color: #fff;
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .brand span {
-      color: var(--electric-blue);
-    }
-
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      color: #d8e4f2;
-      text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    nav a:hover {
-      color: var(--electric-blue);
-    }
-
-    /* Hero Section */
-    .hero {
-      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
-      color: #fff;
-      padding: 4.5rem 1.5rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: 
-        radial-gradient(rgba(29, 161, 242, 0.15) 1.5px, transparent 1.5px),
-        linear-gradient(to right, rgba(29, 161, 242, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(29, 161, 242, 0.06) 1px, transparent 1px);
-      background-size: 32px 32px, 64px 64px, 64px 64px;
-      pointer-events: none;
-    }
-
-    .hero-inner {
-      max-width: 1140px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 1;
-    }
-
-    .kicker {
-      display: inline-block;
-      text-transform: uppercase;
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-      color: var(--electric-blue);
-      margin-bottom: 0.75rem;
-    }
-
-    .hero h1 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      line-height: 1.15;
-      margin-bottom: 1rem;
-      max-width: 820px;
-    }
-
-    .hero p.lead {
-      font-size: 1.15rem;
-      color: #d6e2f0;
-      max-width: 720px;
-      margin-bottom: 1.5rem;
-    }
-
-    .standard-badge {
-      display: inline-block;
-      background: rgba(29, 161, 242, 0.15);
-      border: 1px solid rgba(29, 161, 242, 0.45);
-      color: #fff;
-      padding: 0.45rem 1rem;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      margin-bottom: 2rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 0.8rem 1.5rem;
-      border-radius: 6px;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      border: none;
-      font-size: 0.98rem;
-      transition: background 0.2s, transform 0.15s;
-    }
-
-    .btn-primary {
-      background-color: var(--electric-blue);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--electric-hover);
-      transform: translateY(-1px);
-    }
-
-    .btn-outline {
-      background: transparent;
-      border: 1.5px solid #fff;
-      color: #fff;
-    }
-
-    .btn-outline:hover {
-      background: rgba(255, 255, 255, 0.1);
-    }
-
-    /* Sections */
-    section {
-      padding: 4rem 1.5rem;
-    }
-
-    .container {
-      max-width: 1140px;
-      margin: 0 auto;
-    }
-
-    .section-header {
-      margin-bottom: 2.5rem;
-    }
-
-    .section-header h2 {
-      font-size: 1.9rem;
-      color: var(--navy-dark);
-      margin-bottom: 0.5rem;
-    }
-
-    .section-header p {
-      color: var(--text-muted);
-      max-width: 720px;
-    }
-
-    /* Philosophy Grid */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-light);
-      border-radius: 8px;
-      padding: 1.75rem;
-      box-shadow: 0 2px 8px rgba(7, 19, 36, 0.04);
-    }
-
-    .card h3 {
-      color: var(--navy-mid);
-      margin-bottom: 0.75rem;
-      font-size: 1.2rem;
-    }
-
-    .card p {
-      color: var(--text-muted);
-      font-size: 0.96rem;
-    }
-
-    /* Featured Module Banner */
-    .featured-box {
-      background: #fff;
-      border: 2px solid var(--electric-blue);
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 6px 20px rgba(7, 19, 36, 0.08);
-    }
-
-    .featured-header {
-      background: var(--navy-dark);
-      color: #fff;
-      padding: 1.5rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .featured-header h3 {
-      font-size: 1.45rem;
-      color: var(--electric-blue);
-    }
-
-    .featured-header .tag {
-      background: var(--electric-blue);
-      color: #fff;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 0.3rem 0.75rem;
-      border-radius: 4px;
-      text-transform: uppercase;
-    }
-
-    .featured-body {
-      padding: 2rem;
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 2rem;
-    }
-
-    @media (max-width: 820px) {
-      .featured-body {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .highlights-list {
-      list-style: none;
-      margin-top: 0.75rem;
-    }
-
-    .highlights-list li {
-      padding-left: 1.4rem;
-      position: relative;
-      margin-bottom: 0.55rem;
-      font-size: 0.96rem;
-    }
-
-    .highlights-list li::before {
-      content: "•";
-      color: var(--electric-blue);
-      font-weight: bold;
-      font-size: 1.3rem;
-      position: absolute;
-      left: 0;
-      top: -0.2rem;
-    }
-
-    .dates-panel {
-      background: var(--bg-light);
-      border: 1px solid var(--border-light);
-      border-radius: 8px;
-      padding: 1.5rem;
-    }
-
-    .dates-panel h4 {
-      background: var(--electric-blue);
-      color: #fff;
-      padding: 0.5rem 0.9rem;
-      border-radius: 5px;
-      margin-bottom: 1rem;
-      font-size: 1rem;
-    }
-
-    .dates-panel ul {
-      list-style: none;
-      margin-bottom: 0.75rem;
-      font-weight: 700;
-      color: var(--navy-dark);
-    }
-
-    .dates-panel ul li {
-      padding: 0.3rem 0;
-      border-bottom: 1px dashed var(--border-light);
-    }
-
-    .dates-panel small {
-      display: block;
-      color: var(--text-muted);
-      font-style: italic;
-      margin-bottom: 1.25rem;
-    }
-
-    /* Full Catalogue Grid */
-    .catalogue-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 1rem;
-    }
-
-    .module-item {
-      background: #fff;
-      border: 1px solid var(--border-light);
-      border-left: 4px solid var(--navy-light);
-      border-radius: 6px;
-      padding: 1.1rem 1.25rem;
-      transition: border-color 0.2s, transform 0.15s;
-    }
-
-    .module-item:hover {
-      border-left-color: var(--electric-blue);
-      transform: translateY(-2px);
-    }
-
-    .module-code {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--electric-blue);
-      text-transform: uppercase;
-      display: block;
-      margin-bottom: 0.25rem;
-    }
-
-    .module-title {
-      font-weight: 600;
-      color: var(--navy-dark);
-      font-size: 0.98rem;
-    }
-
-    .module-meta {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-top: 0.4rem;
-    }
-
-    /* Registration Form */
-    .register-section {
-      background: var(--navy-dark);
-      color: #fff;
-    }
-
-    .register-section .section-header h2 {
-      color: #fff;
-    }
-
-    .register-section .section-header p {
-      color: #c5d4e6;
-    }
-
-    .form-wrapper {
-      background: #fff;
-      color: var(--text-main);
-      border-radius: 10px;
-      padding: 2rem;
-      max-width: 780px;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.25rem;
-    }
-
-    @media (max-width: 640px) {
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      margin-bottom: 1.1rem;
-    }
-
-    .form-group label {
-      font-weight: 600;
-      font-size: 0.9rem;
-      margin-bottom: 0.4rem;
-      color: var(--navy-dark);
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      padding: 0.7rem 0.85rem;
-      border: 1px solid #c6d2e0;
-      border-radius: 5px;
-      font-size: 0.95rem;
-      font-family: inherit;
-    }
-
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      outline: none;
-      border-color: var(--electric-blue);
-    }
-
-    .checkbox-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-top: 0.25rem;
-    }
-
-    .checkbox-group label {
-      font-weight: 400;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      cursor: pointer;
-    }
-
-    .hidden-field {
-      display: none;
-    }
-
-    /* Footer */
-    footer {
-      background: #040b16;
-      color: #9fb2c8;
-padding: 2.5rem 1.5rem;
-font-size: 0.9rem;
-}
-.footer-inner {
-max-width: 1140px;
-margin: 0 auto;
-display: flex;
-justify-content: space-between;
-flex-wrap: wrap;
-gap: 1.5rem;
-}
-.disclaimer {
-max-width: 650px;
-font-size: 0.82rem;
-color: #798ea8;
-margin-top: 0.75rem;
-}
+    :root { --navy-dark: #071324; --navy-mid: #0d213d; --navy-light: #15325b; --electric-blue: #1da1f2; --electric-hover: #0d8ddb; --bg-light: #f4f7fa; --text-main: #1a2433; --text-muted: #526075; --border-light: #dce4ee; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color: var(--text-main); background: var(--bg-light); line-height: 1.6; }
+    header { background: var(--navy-dark); color: #fff; position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid rgba(29,161,242,0.25); }
+    .nav-container { max-width: 1140px; margin: 0 auto; padding: 0.9rem 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .brand { font-weight: 700; font-size: 1.1rem; color: #fff; text-decoration: none; }
+    .brand span { color: var(--electric-blue); }
+    nav ul { list-style: none; display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    nav a { color: #d8e4f2; text-decoration: none; font-size: 0.95rem; font-weight: 500; }
+    nav a:hover { color: var(--electric-blue); }
+    .hero { background: linear-gradient(135deg, var(--navy-dark), var(--navy-mid)); color: #fff; padding: 4.5rem 1.5rem; }
+    .hero-inner, .container, .footer-inner { max-width: 1140px; margin: 0 auto; }
+    .kicker { display: inline-block; text-transform: uppercase; font-size: 0.85rem; font-weight: 700; letter-spacing: 1.2px; color: var(--electric-blue); margin-bottom: 0.75rem; }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin-bottom: 1rem; max-width: 820px; }
+    .hero p.lead { font-size: 1.15rem; color: #d6e2f0; max-width: 720px; margin-bottom: 1.5rem; }
+    .standard-badge { display: inline-block; background: rgba(29,161,242,0.15); border: 1px solid rgba(29,161,242,0.45); color: #fff; padding: 0.45rem 1rem; border-radius: 999px; font-size: 0.9rem; margin-bottom: 2rem; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 0.8rem 1.5rem; border-radius: 6px; font-weight: 600; text-decoration: none; cursor: pointer; border: none; font-size: 0.98rem; }
+    .btn-primary { background: var(--electric-blue); color: #fff; }
+    .btn-primary:hover { background: var(--electric-hover); }
+    .btn-outline { background: transparent; border: 1.5px solid #fff; color: #fff; }
+    section { padding: 4rem 1.5rem; }
+    .section-header { margin-bottom: 2.5rem; }
+    .section-header h2 { font-size: 1.9rem; color: var(--navy-dark); margin-bottom: 0.5rem; }
+    .section-header p { color: var(--text-muted); max-width: 720px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .card { background: #fff; border: 1px solid var(--border-light); border-radius: 8px; padding: 1.75rem; }
+    .card h3 { color: var(--navy-mid); margin-bottom: 0.75rem; font-size: 1.2rem; }
+    .card p { color: var(--text-muted); font-size: 0.96rem; }
+    .featured-box { background: #fff; border: 2px solid var(--electric-blue); border-radius: 10px; overflow: hidden; }
+    .featured-header { background: var(--navy-dark); color: #fff; padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .featured-header h3 { font-size: 1.45rem; color: var(--electric-blue); margin-top: 0.4rem; }
+    .tag { background: var(--electric-blue); color: #fff; font-size: 0.8rem; font-weight: 700; padding: 0.3rem 0.75rem; border-radius: 4px; text-transform: uppercase; }
+    .featured-body { padding: 2rem; display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; }
+    @media (max-width: 820px) { .featured-body { grid-template-columns: 1fr; } }
+    .highlights-list { list-style: none; margin-top: 0.75rem; }
+    .highlights-list li { padding-left: 1.3rem; position: relative; margin-bottom: 0.55rem; font-size: 0.96rem; }
+    .highlights-list li::before { content: "•"; color: var(--electric-blue); font-weight: bold; font-size: 1.3rem; position: absolute; left: 0; top: -0.2rem; }
+    .dates-panel { background: var(--bg-light); border: 1px solid var(--border-light); border-radius: 8px; padding: 1.5rem; }
+    .dates-panel h4 { background: var(--electric-blue); color: #fff; padding: 0.5rem 0.9rem; border-radius: 5px; margin-bottom: 1rem; }
+    .dates-panel ul { list-style: none; margin-bottom: 0.75rem; font-weight: 700; color: var(--navy-dark); }
+    .dates-panel ul li { padding: 0.3rem 0; border-bottom: 1px dashed var(--border-light); }
+    .dates-panel small { display: block; color: var(--text-muted); font-style: italic; margin-bottom: 1.25rem; }
+    .catalogue-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+    .module-item { background: #fff; border: 1px solid var(--border-light); border-left: 4px solid var(--navy-light); border-radius: 6px; padding: 1.1rem 1.25rem; }
+    .module-code { font-size: 0.8rem; font-weight: 700; color: var(--electric-blue); text-transform: uppercase; display: block; margin-bottom: 0.25rem; }
+    .module-title { font-weight: 600; color: var(--navy-dark); font-size: 0.98rem; }
+    .module-meta { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.4rem; }
+    .register-section { background: var(--navy-dark); color: #fff; }
+    .register-section .section-header h2 { color: #fff; }
+    .register-section .section-header p { color: #c5d4e6; }
+    .form-wrapper { background: #fff; color: var(--text-main); border-radius: 10px; padding: 2rem; max-width: 780px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+    .form-group { display: flex; flex-direction: column; margin-bottom: 1.1rem; }
+    .form-group label { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.4rem; color: var(--navy-dark); }
+    .form-group input, .form-group textarea { padding: 0.7rem 0.85rem; border: 1px solid #c6d2e0; border-radius: 5px; font-size: 0.95rem; font-family: inherit; }
+    .checkbox-group { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.25rem; }
+    .checkbox-group label { font-weight: 400; display: flex; align-items: center; gap: 0.4rem; }
+    .hidden-field { display: none; }
+    footer { background: #040b16; color: #9fb2c8; padding: 2.5rem 1.5rem; font-size: 0.9rem; }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
+    .disclaimer { max-width: 650px; font-size: 0.82rem; color: #798ea8; margin-top: 0.75rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand"><span>⚡</span> [Training Service Name]</a>
+      <nav>
+        <ul>
+          <li><a href="#approach">Training Approach</a></li>
+          <li><a href="#featured">Upcoming Session (A01)</a></li>
+          <li><a href="#catalogue">Module Catalogue</a></li>
+          <li><a href="#register">Register Interest</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="kicker">Professional Training in Electrical Engineering</span>
+      <h1>Electrical Installation Inspection &amp; Testing to BS 7671 &amp; MS 63</h1>
+      <p class="lead">Focused, practical and outcome-based professional training that develops essential technical knowledge, practical skills and professional competencies in electrical engineering.</p>
+      <div class="standard-badge">Aligned with BS 7671:2018+A4:2026 &bull; MS 63 adopts BS 7671 in its entirety</div>
+      <div class="hero-actions">
+        <a href="#register" class="btn btn-primary">Register Your Interest</a>
+        <a href="#catalogue" class="btn btn-outline">Explore Modular Catalogue</a>
+      </div>
+    </div>
+  </section>
+  <section id="approach">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our Training Philosophy</h2>
+        <p>Our programmes emphasise the application of relevant standards, sound engineering principles and practical problem-solving, providing a strong foundation for professional practice.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card"><h3>Independent &amp; Modular</h3><p>Every module is self-contained with no compulsory sequence. Select only the specific topics relevant to your technical development or operational role.</p></div>
+        <div class="card"><h3>Focused 3-Hour Sessions</h3><p>Designed for working professionals. Each topic concentrates on essential competence within an approximately 3-hour interactive session, avoiding unnecessarily prolonged schedules.</p></div>
+        <div class="card"><h3>Outcome-Based Education (OBE)</h3><p>Built around measurable learning outcomes, hands-on problem-solving, and practical verification, benchmarked against International Engineering Alliance (IEA) graduate attributes.</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="featured" style="background: #eaf0f6;">
+    <div class="container">
+      <div class="section-header">
+        <h2>Next Scheduled Module</h2>
+        <p>Now accepting expressions of interest for our introductory module.</p>
+      </div>
+      <div class="featured-box">
+        <div class="featured-header">
+          <div>
+            <span class="tag">Module A01</span>
+            <h3>A01 – Familiarisation with BS 7671</h3>
+            <p style="color: #d6e2f0; font-size: 0.95rem;">Learn to Navigate and Use the IET Wiring Regulations Effectively.</p>
+          </div>
+          <div><span style="font-size: 0.9rem; color: #d6e2f0;">Duration: <strong>Approximately 3 hours</strong></span></div>
+        </div>
+        <div class="featured-body">
+          <div>
+            <h4>Course Highlights</h4>
+            <ul class="highlights-list">
+              <li>Purpose and scope of BS 7671 (and statutory context with MS 63).</li>
+              <li>Structure and organisation of the Regulations.</li>
+              <li>Understanding Parts, Chapters, Sections and Regulations.</li>
+              <li>Navigating BS 7671 efficiently.</li>
+              <li>Understanding requirements and recommendations.</li>
+              <li>Familiarisation with amendments and current editions (including A4:2026).</li>
+              <li>Practical use of BS 7671 as a professional reference.</li>
+            </ul>
+            <h4 style="margin-top: 1.5rem;">Who Should Attend?</h4>
+            <p style="font-size: 0.95rem; color: var(--text-muted); margin-top: 0.35rem;">Electrical engineers, technicians, installation practitioners, inspectors, engineering students, managers, supervisors and other interested individuals with the necessary foundational electrical knowledge.</p>
+          </div>
+          <div class="dates-panel">
+            <h4>Proposed Dates</h4>
+            <ul>
+              <li>20 December 2026 (Sunday)</li>
+              <li>21 December 2026 (Monday)</li>
+              <li>27 December 2026 (Sunday)</li>
+            </ul>
+            <small>Participants may indicate their preferred date(s).</small>
+            <p style="font-size: 0.9rem; margin-bottom: 1.25rem;"><strong>Training Approach:</strong><br />Focused, interactive and outcome-based training.</p>
+            <a href="#register" class="btn btn-primary" style="width: 100%; text-align: center;">Select Preferred Date</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="catalogue">
+    <div class="container">
+      <div class="section-header">
+        <h2>Inspection &amp; Testing Modular Catalogue</h2>
+        <p>Each topic is available independently (~3 hours target duration). Indicate any modules of interest in the registration form below.</p>
+      </div>
+      <div class="catalogue-grid">
+        <div class="module-item" style="border-left-color: var(--electric-blue);"><span class="module-code">Module A01 &bull; Open for Interest</span><div class="module-title">Familiarisation with BS 7671</div><div class="module-meta">Structure, numbering, MS 63 alignment &amp; A4:2026</div></div>
+        <div class="module-item"><span class="module-code">Module A02</span><div class="module-title">Fundamental Principles of Electrical Installation Safety</div><div class="module-meta">Part 1 &amp; Part 4 protective measures</div></div>
+        <div class="module-item"><span class="module-code">Module A03</span><div class="module-title">Safe Isolation</div><div class="module-meta">Procedures, proving units &amp; GS38 compliance</div></div>
+        <div class="module-item"><span class="module-code">Module A04</span><div class="module-title">Visual Inspection</div><div class="module-meta">Initial verification &amp; periodic inspection checklists</div></div>
+        <div class="module-item"><span class="module-code">Module A05</span><div class="module-title">Continuity Testing</div><div class="module-meta">Protective conductors (R1+R2) &amp; bonding</div></div>
+        <div class="module-item"><span class="module-code">Module A06</span><div class="module-title">Ring Final Circuit Continuity Testing</div><div class="module-meta">End-to-end &amp; cross-connection verification</div></div>
+        <div class="module-item"><span class="module-code">Module A07</span><div class="module-title">Insulation Resistance Testing</div><div class="module-meta">Test voltages, sensitive equipment &amp; limits</div></div>
+        <div class="module-item"><span class="module-code">Module A08</span><div class="module-title">Polarity Testing</div><div class="module-meta">Dead &amp; live polarity verification</div></div>
+        <div class="module-item"><span class="module-code">Module A09</span><div class="module-title">Earth Electrode Resistance Testing</div><div class="module-meta">TT systems, fall-of-potential &amp; loop methods</div></div>
+        <div class="module-item"><span class="module-code">Module A10</span><div class="module-title">Earth Fault Loop Impedance Testing</div><div class="module-meta">Ze, Zs, maximum permitted values &amp; temperature correction</div></div>
+        <div class="module-item"><span class="module-code">Module A11</span><div class="module-title">Prospective Fault Current Measurement</div><div class="module-meta">Ipf (PEFC &amp; PSCC) &amp; breaking capacity checks</div></div>
+        <div class="module-item"><span class="module-code">Module A12</span><div class="module-title">RCD Testing</div><div class="module-meta">Type AC, A, F, B testing &amp; functional checks</div></div>
+        <div class="module-item"><span class="module-code">Module A13</span><div class="module-title">Interpretation of Test Results</div><div class="module-meta">Analysing readings &amp; diagnosing anomalies</div></div>
+        <div class="module-item"><span class="module-code">Module A14</span><div class="module-title">Identification and Classification of Defects</div><div class="module-meta">Observation coding (C1, C2, C3, FI)</div></div>
+        <div class="module-item"><span class="module-code">Module A15</span><div class="module-title">Electrical Installation Certificates (EIC)</div><div class="module-meta">Schedules of inspections, test results &amp; Minor Works</div></div>
+        <div class="module-item"><span class="module-code">Module A16</span><div class="module-title">Electrical Installation Condition Reports (EICR)</div><div class="module-meta">Sampling, limitations, reporting &amp; executive summary</div></div>
+      </div>
+    </div>
+  </section>
+  <section id="register" class="register-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Interested? Register Your Interest!</h2>
+        <p>Complete the form below to reserve your spot or indicate your preferred date(s) and modules.</p>
+      </div>
+      <div class="form-wrapper">
+        <form action="https://web3forms.com" method="POST">
+          <input type="hidden" name="access_key" value="PASTE-YOUR-WEB3FORMS-ACCESS-KEY-HERE" />
+          <input type="hidden" name="subject" value="New Course Registration of Interest" />
+          <input type="checkbox" name="botcheck" class="hidden-field" />
+          <div class="form-grid">
+            <div class="form-group"><label for="name">Full Name *</label><input type="text" id="name" name="name" required placeholder="e.g. Jean-Luc Permal" /></div>
+            <div class="form-group"><label for="role">Current Role / Background</label><input type="text" id="role" name="role" placeholder="e.g. Electrical Engineer, Technician, Student" /></div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group"><label for="email">Email Address *</label><input type="email" id="email" name="email" required placeholder="name@example.com" /></div>
+            <div class="form-group"><label for="phone">Telephone / WhatsApp *</label><input type="tel" id="phone" name="phone" required placeholder="e.g. +230 5XXX XXXX" /></div>
+          </div>
+          <div class="form-group">
+            <label>Preferred Date(s) for Module A01:</label>
+            <div class="checkbox-group">
+              <label><input type="checkbox" name="preferred_dates" value="20 December 2026 (Sunday)" /> 20 December 2026 (Sunday)</label>
+              <label><input type="checkbox" name="preferred_dates" value="21 December 2026 (Monday)" /> 21 December 2026 (Monday)</label>
+              <label><input type="checkbox" name="preferred_dates" value="27 December 2026 (Sunday)" /> 27 December 2026 (Sunday)</label>
+            </div>
+          </div>
+          <div class="form-group"><label for="modules">Other Modules of Interest (Optional)</label><input type="text" id="modules" name="modules" placeholder="e.g. A03 Safe Isolation, A10 Loop Impedance, A16 EICR" /></div>
+          <div class="form-group"><label for="notes">Questions or Specific Requirements</label><textarea id="notes" name="notes" rows="3" placeholder="Any questions regarding venue, timing, or group bookings..."></textarea></div>
+          <button type="submit" class="btn btn-primary">Submit Registration of Interest</button>
+        </form>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong style="color: #fff; font-size: 1.05rem;">[Training Service Name]</strong>
+        <p style="margin-top: 0.35rem;">Telephone: [Telephone] &nbsp;|&nbsp; Email: [Email]</p>
+        <p class="disclaimer">All modules follow Outcome-Based Education (OBE) principles and use International Engineering Alliance (IEA) / Washington Accord graduate attributes solely as an educational benchmark for professional competence. Independent professional training service; not an accredited higher-education institution.</p>
+      </div>
+      <div><p>&copy; 2026 [Training Service Name]. All rights reserved.</p></div>
+    </div>
+  </footer>
+</body>
+</html>
+
+  
